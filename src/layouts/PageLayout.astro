@@ -48,3 +48,22 @@ const headTitle = pageTitle ?? `${title} — Self Esteem`;
     <Footer />
   </div>
 </BaseLayout>
+
+<style>
+
+/* Default for mobile: let it flow naturally so text doesn't stack under it */
+.page-hero, 
+.sticky-sidebar {
+  position: relative;
+}
+
+/* Kick in sticky positioning only on desktop/tablet screens */
+@media (min-width: 850px) {
+  .page-hero, 
+  .sticky-sidebar {
+    position: sticky;
+    top: 2rem; /* Adjust your sticky offset here */
+  }
+}
+
+</style>

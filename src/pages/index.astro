@@ -74,19 +74,6 @@ import PageLayout from '../layouts/PageLayout.astro';
     align-items: start;
   }
 
-  @media (min-width: 850px) {
-    .editorial-grid {
-      grid-template-columns: 0.85fr 1.15fr;
-      gap: 4rem;
-    }
-  }
-
-  /* Sticky image framing */
-  .portrait-column {
-    position: sticky;
-    top: 2rem;
-  }
-
   .image-frame {
     display: flex;
     flex-direction: column;
@@ -208,5 +195,18 @@ import PageLayout from '../layouts/PageLayout.astro';
   .contact-link:hover {
     opacity: 0.7;
     text-underline-offset: 5px;
+  }
+
+  /* Desktop-only sticky grid adjustments */
+  @media (min-width: 850px) {
+    .editorial-grid {
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 4rem;
+    }
+
+    .portrait-column {
+      position: sticky;
+      top: 2rem;
+    }
   }
 </style>
