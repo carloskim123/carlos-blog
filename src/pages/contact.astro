@@ -4,30 +4,213 @@ import PageLayout from '../layouts/PageLayout.astro';
 
 <PageLayout
   title="Contact"
-  eyebrow="Say hello"
-  description="Letters, pitches, and corrections all welcome. We read everything."
+  eyebrow="Get in Touch"
+  description="Reach out for collaborations, technical projects, or musical arrangements."
 >
-  <div class="prose">
-    <p>
-      Email us at <a href="mailto:hello@example.com">hello@example.com</a>, or use the form below.
-      Replace the form action with your own endpoint (Formspree, Netlify Forms, etc.) before
-      deploying.
-    </p>
-  </div>
+  <div class="contact-grid">
+    
+    <!-- Left Column: Direct Info & Copy Button -->
+    <div class="info-column">
+      <div class="info-block">
+        <h2 class="section-title">Direct Email</h2>
+        <p class="info-sub">Feel free to send a message directly to my inbox.</p>
+        
+        <div class="email-box">
+          <span class="email-text" id="email-address">carloskirui154@gmail.com</span>
+          <button type="button" class="copy-btn" id="copy-btn" aria-label="Copy email address">
+            <span id="btn-text">Copy</span>
+          </button>
+        </div>
+      </div>
 
-  <form class="contact-form" action="mailto:hello@example.com" method="post" enctype="text/plain">
-    <label>
-      Name
-      <input type="text" name="name" required />
-    </label>
-    <label>
-      Email
-      <input type="email" name="email" required />
-    </label>
-    <label>
-      Message
-      <textarea name="message" required></textarea>
-    </label>
-    <button type="submit">Send</button>
-  </form>
+      <div class="info-block">
+        <h2 class="section-title">Response Time</h2>
+        <p class="info-sub">I usually check messages daily and respond as soon as possible.</p>
+      </div>
+    </div>
+
+    <!-- Right Column: Simple Form -->
+    <div class="form-column">
+      <form class="contact-form" action="https://formspree.io/f/mdeoonpl" method="POST">
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" required placeholder="Your name" />
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required placeholder="your.email@example.com" />
+        </div>
+
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" required placeholder="What's on your mind?"></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn">Send Message</button>
+      </form>
+    </div>
+
+  </div>
 </PageLayout>
+
+<script>
+  // Copy to clipboard script
+  const copyBtn = document.getElementById('copy-btn');
+  const btnText = document.getElementById('btn-text');
+  const emailText = document.getElementById('email-address')?.textContent || 'carloskirui154@gmail.com';
+
+  copyBtn?.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(emailText);
+      if (btnText) btnText.textContent = 'Copied!';
+      copyBtn.classList.add('copied');
+
+      setTimeout(() => {
+        if (btnText) btnText.textContent = 'Copy';
+        copyBtn.classList.remove('copied');
+      }, 2000);
+    } catch (err) {
+      console.error('Failed to copy: ', err);
+    }
+  });
+</script>
+
+<style>
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    margin-top: 1rem;
+    align-items: start;
+  }
+
+  @media (min-width: 850px) {
+    .contact-grid {
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 4rem;
+    }
+  }
+
+  /* Left Column */
+  .info-column {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+
+  .info-block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .section-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin: 0;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  }
+
+  .info-sub {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    opacity: 0.8;
+  }
+
+  .email-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 1rem;
+    background: rgba(0, 0, 0, 0.03);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 4px;
+    margin-top: 0.5rem;
+  }
+
+  .email-text {
+    font-family: monospace;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #121418;
+  }
+
+  .copy-btn {
+    background: #121418;
+    color: #ffffff;
+    border: none;
+    padding: 0.4rem 0.8rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .copy-btn:hover {
+    opacity: 0.85;
+    transform: translateY(-1px);
+  }
+
+  .copy-btn.copied {
+    background: #2e7d32;
+  }
+
+  /* Right Column Form */
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .form-group label {
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .form-group input,
+  .form-group textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    background: transparent;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .form-group input:focus,
+  .form-group textarea:focus {
+    outline: none;
+    border-color: #121418;
+    box-shadow: 0 0 0 1px #121418;
+  }
+
+  .submit-btn {
+    align-self: flex-start;
+    background: #121418;
+    color: #ffffff;
+    border: none;
+    padding: 0.8rem 1.75rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .submit-btn:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+  }
+</style>

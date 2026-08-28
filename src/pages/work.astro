@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import PageLayout from '../layouts/PageLayout.astro';
 
-const items = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+const items = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 ---
 
 <PageLayout
@@ -12,11 +12,10 @@ const items = (await getCollection('work')).sort((a, b) => a.data.order - b.data
 >
   {
     items.length === 0 ? (
-      <p>
-        No work entries yet. Add markdown files to <code>src/content/work/</code>
-        with <code>title</code>, <code>year</code>, <code>cover</code>, and
-        <code>summary</code> fields.
-      </p>
+      <div class="empty-state">
+        <p class="empty-main">Nothing on display right now.</p>
+        <p class="empty-sub">Quiet in the studio. Building things that actually matter takes time.</p>
+      </div>
     ) : (
       <div class="work-grid">
         {items.map((item) => {
@@ -39,3 +38,26 @@ const items = (await getCollection('work')).sort((a, b) => a.data.order - b.data
     )
   }
 </PageLayout>
+
+<style>
+  .empty-state {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 3rem 0;
+  }
+
+  .empty-main {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin: 0;
+    color: #121418;
+  }
+
+  .empty-sub {
+    font-size: 0.95rem;
+    margin: 0;
+    opacity: 0.6;
+    line-height: 1.5;
+  }
+</style>

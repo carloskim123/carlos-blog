@@ -30,16 +30,16 @@ const featured = defineCollection({
   }),
 });
 
-const work = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/work' }),
+const projects = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/work' }), // also make sure this points to ./src/content/work
   schema: z.object({
     title: z.string(),
     year: z.string(),
-    cover: z.string().url(),
+    cover: z.string(), // Changed from z.string().url()
     summary: z.string(),
     url: z.string().url().optional(),
     order: z.number().default(0),
   }),
 });
 
-export const collections = { posts, featured, work };
+export const collections = { posts, featured, projects };

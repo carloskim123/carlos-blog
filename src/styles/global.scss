@@ -673,8 +673,7 @@ html {
       letter-spacing: -0.3px;
 
       &:hover {
-        font-style: italic;
-        font-family: $italic-font;
+        text-decoration: underline;
       }
     }
   }
@@ -890,14 +889,14 @@ html {
       font-size: 15px;
 
       &:hover {
-        font-family: $italic-font;
-        font-style: italic;
+        font-style: normal;
+        text-decoration: dashed;
       }
     }
   }
 
   &__meta {
-    font-size: 13px;
+    font-size: 20px;
     color: $subtitle-color;
     font-family: $italic-font;
     font-style: italic;
